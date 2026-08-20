@@ -7,8 +7,8 @@ import { useToast } from "@/hooks/use-toast";
 const GITHUB_ICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg";
 const LINKEDIN_ICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg";
 
-// Web3Forms Access Key
-const WEB3FORMS_ACCESS_KEY = "01135f63-493c-4d42-9ba2-cd2826cf2825";
+// Web3Forms Access Key from Environment Variable
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
 export const ContactSection = () => {
     const { toast } = useToast();
