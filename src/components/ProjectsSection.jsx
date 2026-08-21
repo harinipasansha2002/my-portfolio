@@ -11,7 +11,6 @@ const projects = [
         description: "A mobile application for the DPRS that digitizes and streamlines paper-based processes such as form submissions, approvals, and document sharing. Supports Workflow and Memo modules to improve communication and reduce reliance on physical documents.",
         image: "/projects/project1.png",
         tags: ["Flutter", "Node.js", "PostgreSQL", "REST APIs"],
-        githubUrl: "https://github.com/orgs/Digital-Paper-Reduction-System-DPRS/repositories",
     },
     {
         id: 2,
@@ -20,7 +19,6 @@ const projects = [
         image: "/projects/project2.png",
         tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
         demoUrl: "https://echannelling.vercel.app/",
-        githubUrl: "https://github.com/eChanneling-Revamp/Web-Mobile-Application-Module-WEB-",
     },
     {
         id: 3,
@@ -28,7 +26,6 @@ const projects = [
         description: "A mobile application used inside doctors' rooms to provide up-to-date information about doctor sessions and running numbers, with information displayed through the eChannelling platform and hospital channels.",
         image: "/projects/project3.png",
         tags: ["Flutter", "Node.js", "Supabase", "PostgreSQL"],
-        githubUrl: "https://github.com/eChanneling-Revamp/Running-Number-App",
     },
     {
         id: 4,
@@ -36,7 +33,6 @@ const projects = [
         description: "A mobile application prototype designed to support saloon service management and appointment booking through a user-friendly digital platform.",
         image: "/projects/project4.png",
         tags: ["Flutter", "Node.js", "MongoDB"],
-        githubUrl: "https://github.com/Saloon-Booking-System-SLT/Customer-Mobile-App",
     },
     {
         id: 5,
@@ -213,32 +209,36 @@ export const ProjectsSection = () => {
                                             </div>
 
                                             {/* Card Action Buttons (Demo Link & GitHub) */}
-                                            <div className="pt-4 flex items-center justify-start gap-2.5">
-                                                {item.demoUrl && (
-                                                    <a
-                                                        href={item.demoUrl}
-                                                        target="_blank"
-                                                        rel="noreferrer"
-                                                        aria-label="View Live Demo"
-                                                        className="p-2.5 rounded-lg bg-background/60 border border-border/70 text-foreground hover:text-primary hover:border-primary hover:bg-primary/10 transition-all duration-300 flex items-center justify-center cursor-pointer"
-                                                    >
-                                                        <ExternalLink size={18} />
-                                                    </a>
-                                                )}
-                                                <a
-                                                    href={item.githubUrl}
-                                                    target="_blank"
-                                                    rel="noreferrer"
-                                                    aria-label="View Github Repository"
-                                                    className="p-2.5 rounded-lg bg-background/60 border border-border/70 hover:border-primary hover:bg-primary/10 transition-all duration-300 flex items-center justify-center cursor-pointer"
-                                                >
-                                                    <img
-                                                        src={GITHUB_ICON}
-                                                        alt="GitHub"
-                                                        className="w-4.5 h-4.5 object-contain invert"
-                                                    />
-                                                </a>
-                                            </div>
+                                            {(item.demoUrl || item.githubUrl) && (
+                                                <div className="pt-4 flex items-center justify-start gap-2.5">
+                                                    {item.demoUrl && (
+                                                        <a
+                                                            href={item.demoUrl}
+                                                            target="_blank"
+                                                            rel="noreferrer"
+                                                            aria-label="View Live Demo"
+                                                            className="p-2.5 rounded-lg bg-background/60 border border-border/70 text-foreground hover:text-primary hover:border-primary hover:bg-primary/10 transition-all duration-300 flex items-center justify-center cursor-pointer"
+                                                        >
+                                                            <ExternalLink size={18} />
+                                                        </a>
+                                                    )}
+                                                    {item.githubUrl && (
+                                                        <a
+                                                            href={item.githubUrl}
+                                                            target="_blank"
+                                                            rel="noreferrer"
+                                                            aria-label="View Github Repository"
+                                                            className="p-2.5 rounded-lg bg-background/60 border border-border/70 hover:border-primary hover:bg-primary/10 transition-all duration-300 flex items-center justify-center cursor-pointer"
+                                                        >
+                                                            <img
+                                                                src={GITHUB_ICON}
+                                                                alt="GitHub"
+                                                                className="w-4.5 h-4.5 object-contain invert"
+                                                            />
+                                                        </a>
+                                                    )}
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
                                 </div>
