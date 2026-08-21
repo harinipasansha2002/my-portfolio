@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 
 // Official Tech Icon Image URL from CDN (Devicon) matching SkillsSection
 const GITHUB_ICON = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg";
@@ -19,6 +19,7 @@ const projects = [
         description: "A web and mobile application prototype designed to streamline healthcare appointment management, authentication, notifications, and patient running number services.",
         image: "/projects/project2.png",
         tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
+        demoUrl: "https://echannelling.vercel.app/",
         githubUrl: "https://github.com/eChanneling-Revamp/Web-Mobile-Application-Module-WEB-",
     },
     {
@@ -211,14 +212,25 @@ export const ProjectsSection = () => {
                                                 </p>
                                             </div>
 
-                                            {/* Card Action (GitHub Button sitting naturally below text) */}
-                                            <div className="pt-4 flex items-center justify-start">
+                                            {/* Card Action Buttons (Demo Link & GitHub) */}
+                                            <div className="pt-4 flex items-center justify-start gap-2.5">
+                                                {item.demoUrl && (
+                                                    <a
+                                                        href={item.demoUrl}
+                                                        target="_blank"
+                                                        rel="noreferrer"
+                                                        aria-label="View Live Demo"
+                                                        className="p-2.5 rounded-lg bg-background/60 border border-border/70 text-foreground hover:text-primary hover:border-primary hover:bg-primary/10 transition-all duration-300 flex items-center justify-center cursor-pointer"
+                                                    >
+                                                        <ExternalLink size={18} />
+                                                    </a>
+                                                )}
                                                 <a
                                                     href={item.githubUrl}
                                                     target="_blank"
                                                     rel="noreferrer"
                                                     aria-label="View Github Repository"
-                                                    className="p-2.5 rounded-lg bg-background/60 border border-border/70 hover:border-primary hover:bg-primary/10 transition-all duration-300 flex items-center justify-center"
+                                                    className="p-2.5 rounded-lg bg-background/60 border border-border/70 hover:border-primary hover:bg-primary/10 transition-all duration-300 flex items-center justify-center cursor-pointer"
                                                 >
                                                     <img
                                                         src={GITHUB_ICON}
